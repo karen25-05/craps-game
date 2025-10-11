@@ -25,6 +25,9 @@ public class GameController {
     @FXML
     private Button playButton;
 
+
+    @FXML
+    private Button helpButton;
     /**
      * Represent the information area
      * @serial
@@ -40,21 +43,24 @@ public class GameController {
     @FXML
     void onActionPlayButton(ActionEvent event) {
         String information = informationTextArea.getText();
-        showAlert(information);
+        showAlert(information, "Saludo");
     }
-
     /**
      * Show AlerBox
      * @param information
      * @since 1.0
      */
-    public void showAlert(String information) {
+    public void showAlert(String information, String header1) {
         AlertBox alertBox = new AlertBox();
         alertBox.showInformationAlert(
                 "FPOE Gr.80",
-                "Saludo",
+                 header1,
                 information
         );
+    }
+    public void onActionHelp(){
+        String instrucciones= "El craps es un juego de dados en el que los jugadores apuestan al resultado de las tiradas, donde una ronda comienza con el \"tiro de salida\". En este tiro inicial, las apuestas a la \"línea de pase\" ganan si el resultado es 7 u 11, pierden con 2, 3 o 12, y si sale cualquier otro número (4, 5, 6, 8, 9 o 10), este se convierte en el \"punto\". Una vez establecido el punto, el tirador debe sacar ese mismo número antes de que salga un 7 para que las apuestas de la línea de pase ganen. La ronda continúa con el mismo tirador hasta que saca el punto o un 7, momento en el que el turno pasa al siguiente jugador.";
+        showAlert(instrucciones, "Instrucciones");
     }
 
     @FXML
